@@ -1,0 +1,828 @@
+\documentclass{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+\errmessage{Compile with XeLaTeX or LuaLaTeX (pdfLaTeX will fail with fontspec).}
+\fi
+
+\usepackage{fontspec}
+% \usepackage[utf8]{inputenc} % <- bei XeLaTeX/LuaLaTeX weglassen
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{pdfrender}
+\usepackage{framed}
+\usepackage{amsmath}
+\usepackage{parskip}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=1.5cm,bottom=1.5cm]{geometry}
+
+\newfontfamily\titlefont[
+Path = fonts/Orbitron/static/,
+UprightFont = Orbitron-Regular.ttf,
+BoldFont    = Orbitron-Bold.ttf
+]{Orbitron}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\pagecolor{White}
+\color{Black}
+
+\newcommand{\glowtext}[4]{% #1=font stuff, #2=letterspace, #3=text color, #4=text
+	\begin{tikzpicture}[baseline=(T.base)]
+		% halo (8 directions)
+		\foreach \dx/\dy in { -0.6pt/0pt, 0.6pt/0pt, 0pt/-0.6pt, 0pt/0.6pt,
+			-0.45pt/-0.45pt, -0.45pt/0.45pt, 0.45pt/-0.45pt, 0.45pt/0.45pt }{
+			\node[inner sep=0pt, outer sep=0pt, text=black, opacity=0.4, xshift=\dx, yshift=\dy] (H)
+			{#1\addfontfeatures{LetterSpace=#2}#4};
+		}
+		% main text
+		\node[inner sep=0pt, outer sep=0pt, text=#3] (T)
+		{#1\addfontfeatures{LetterSpace=#2}#4};
+	\end{tikzpicture}%
+}
+
+\newcommand{\SelkurTitle}[3]{% #1=fontsize command, #2=LetterSpace, #3=text
+	{\titlefont #1\bfseries
+		\addfontfeatures{LetterSpace=#2}%
+		\textcolor{Goldenrod}{%
+			\textpdfrender{
+				TextRenderingMode=FillStroke,
+				LineWidth=0.7pt,
+				StrokeColor=black
+			}{#3}%
+		}%
+	}%
+}
+
+
+\begin{document}
+	
+\begin{titlepage}
+	\thispagestyle{empty}
+	
+	\begin{tikzpicture}[remember picture,overlay]
+		\node[anchor=center] at (current page.center) {%
+			\includegraphics[
+			height=\paperheight,
+			keepaspectratio
+			]{img/title/selkur_title_6k}
+		};
+	\end{tikzpicture}
+	
+	\color{Goldenrod}
+	
+	\vspace*{4cm}
+	\begin{center}
+		
+		\SelkurTitle{\Huge}{6}{Tales of Selkur}\par
+		\vspace{1cm}
+		{\titlefont\huge
+			\addfontfeatures{LetterSpace=3}%
+			\textcolor{Goldenrod}{%
+				\textpdfrender{
+					TextRenderingMode=FillStroke,
+					LineWidth=0.55pt,
+					StrokeColor=black
+				}{Selkur's Origins}%
+			}\par}
+		
+		\vfill
+		
+		% AUTHOR
+		{\titlefont\large The Nilshilist\par}
+		\vspace{0.5cm}
+		{\titlefont\large \today\par}
+		
+	\end{center}
+\end{titlepage}
+	
+	\tableofcontents
+	
+	\begin{quote}
+		\vrule width 2pt\color{gray}\hspace{0.8em}\color{black}
+		\begin{minipage}{0.9\linewidth}
+			\itshape
+			“There are no clean solutions — only managed ones.”
+			
+			\hfill — The Author
+		\end{minipage}
+	\end{quote}
+	\pagebreak
+	
+	\section{World}
+	\subsection{Selkur Minig Corp.}
+	
+	Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.  
+	
+	Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.  
+	
+	Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait nulla facilisi.  
+	
+	Nam liber tempor cum soluta nobis eleifend option congue nihil imperdiet doming id quod mazim placerat facer possim assum. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.  
+	
+	Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis.   
+	
+	At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/mining_corp/logo}
+		\caption{Selkur Mining Corp. - Logo}
+	\end{figure}
+	
+	\subsubsection{Sulkur Mining Corp - Technology}
+	\paragraph{Atmo-Carriers}\mbox{}\\
+	\textbf{Atmo-Carrier - S1 Series}:
+	All S1 Atmo-Carriers share a common core airframe and are differentiated by frame length and role module.
+	
+	\begin{itemize}
+		\item \textbf{Frame-N (Normal Frame):} Full-length hull with maximum payload, fuel capacity, and redundancy. Standard production configuration for large-scale logistics and continuous operations.
+		\item \textbf{Frame-S (Short Frame):} Compact hull (approx. 25–30 m length), optimized for personnel deployment, maintenance access, confined landing zones, and rapid-response operations.
+	\end{itemize}
+	
+	\textbf{Role Modules.}
+	\begin{quote}
+		\vrule width 2pt\color{gray}\hspace{0.8em}\color{black}
+		\begin{minipage}{0.9\linewidth}
+			\itshape
+			“All S1 role modules utilize standardized shade coding applied to modular hull sections for rapid visual identification under reduced visibility conditions. Frame coloration remains unchanged across all variants.”
+			
+			\hfill — Mining Corporation - Atmo-Carrier S1 learning Video
+		\end{minipage}
+	\end{quote}
+	Each role module exists in both frame lengths unless operationally restricted.
+	
+	\begin{itemize}
+		\item \textbf{B -- Bulk:} Raw material and unprocessed ore transport (dark brown)
+		\item \textbf{C -- Crewline:} Personnel transport (light blue)
+		\item \textbf{M -- Maintenance:} Infrastructure service and repair (cream white / beige)
+		\item \textbf{H -- Hazard:} Volatile or dangerous material transport (dark green and orange)
+		\item \textbf{O -- Oversight:} Inspection, command, and compliance (light red)
+		\item \textbf{R -- Recovery:} Salvage and retrieval (dark yellow / black)
+	\end{itemize}
+	
+	
+	\textbf{Variant Designation Format:}
+	\[
+	\text{S1-[Role Code]-[Frame Code]}
+	\]
+	
+	where \textbf{S1} denotes a first-generation Selkur-specific atmospheric carrier,
+	\textbf{[Role Code]} identifies the mission module (B, C, M, H, O, R),
+	and \textbf{[Frame Code]} indicates hull length (N = Normal, S = Short).
+	
+	\textit{Example:} S1-H-S denotes a first-generation hazard transport carrier with a short frame.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/mining_corp/atmo_carrier/atmo_carrier_blueprint}
+		\caption{Selkur Mining Corp. - Atmo-Carrier S1 - Blueprint}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/mining_corp/atmo_carrier/baseline_S1_N}
+		\caption{Selkur Mining Corp. - Atmo-Carrier S1}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/mining_corp/atmo_carrier/baseline_S1_S}
+		\caption{Selkur Mining Corp. - Atmo-Carrier S1}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/mining_corp/atmo_carrier/S1_M_S_drop_off}
+		\caption{Selkur Mining Corp. - Atmo-Carrier S1}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/mining_corp/atmo_carrier/atmo_carriers_fly_by}
+		\caption{Selkur Mining Corp. - Atmo-Carriers S1 flying by}
+	\end{figure}
+	
+	
+	
+	\paragraph{Advanced Minig-Robot}
+	Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/mining_corp/mining_robot/mining_robot_blueprint}
+		\caption{Selkur Mining Corp. - Logo}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/mining_corp/mining_robot/mining_robot}
+		\caption{Selkur Mining Corp. - Logo}
+	\end{figure}
+	
+	\subsection{Selkur - Planet}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/plains/great_plains}
+		\caption{Selkur: The Great Valley / The Great Plains}
+	\end{figure}
+	\subsubsection{The Great Valley / Selkur Central Plains / Version2}
+	
+	\begin{leftbar}
+		
+	\end{leftbar}
+	\begin{quote}
+		\vrule width 2pt\color{gray}\hspace{0.8em}\color{black}
+		\begin{minipage}{0.9\linewidth}
+			\itshape
+			“If one views the planet Selkur from space, a single feature immediately catches the eye: a vast, pale plain dominating the surface.”
+			
+			\hfill — Mining Corporation Pilot
+		\end{minipage}
+	\end{quote}
+	
+	This plain is so wide that it is not merely visible from orbit—it defines the planet itself. Seen from space, it appears as a broad, light-toned oval, clearly distinct from the darker, more rugged terrain surrounding it. Along its edges, immense mountain ridges rise in continuous arcs, forming a natural boundary between the flat interior and the fractured highlands beyond.
+	
+	From higher orbit, the overall shape of the Central Plains resists simple geometry. While broadly oval in extent, its boundaries are uneven and subtly distorted, shaped by variations in elevation, erosion, and the slow drift of surrounding highlands. In some regions, the transition from plain to mountain is barely perceptible; in others, ridges gather more tightly, hinting at deeper structural stresses beneath the surface.
+	
+	Even at this scale, signs of human presence remain secondary. Artificial light does not blanket the plains, nor does industry fracture its form. Instead, isolated concentrations of illumination punctuate the darkness—small enough to be overlooked at a glance, yet distinct once noticed. These patterns reveal that Selkur is not empty, but they do not challenge the visual dominance of the land itself.
+	
+	Selkur possesses other plains, scattered across its surface, but none approach the scale of this one. From orbit, the formation can appear almost artificial at first glance, as if shaped by forces operating on a scale difficult to reconcile with ordinary geology.
+	
+	The surrounding mountain chains do not rise sharply from the plains, nor do they form a distinct rim. Instead, they emerge gradually from the broader planetary surface, suggesting a process of long-term compression and uplift rather than sudden displacement. It is less as if the plains were carved into Selkur, and more as if the planet slowly settled into this shape over immense spans of time.
+	
+	This process appears to have repeated itself across geological eras, the central plain widening incrementally while the surrounding highlands grew higher and more extensive, until the formation came to dominate the planet’s surface.
+	
+	Beyond the Central Plains, much of Selkur’s surface follows the same pattern on a smaller scale. Mountain landscapes stretch outward like plains of stone, broken only by smaller basins and flats nestled between ridges. From a distance, the planet appears composed of one dominant plain, surrounded by mountains, interrupted occasionally by lesser plains repeating the same structure.
+	
+	Closer observation reveals faint, irregular features that resemble dried lakes or shallow basins. These suggest that water does exist on Selkur’s surface, though only in marginal quantities. Most such formations lie within smaller plains or between mountain valleys. Within the great central plain itself, no comparable structures are visible, its surface uninterrupted over immense distances.
+	
+	Geologists refer to this formation as the \emph{Selkur Central Plains}, or more formally, the \emph{Great Basin of Selkur}. Among the planet’s inhabitants, however, it is known simply as the \emph{Great Valley}. From within, the distinction feels academic. Surrounded on all sides by distant mountain walls, life in the plains carries the persistent sensation of confinement—an open space without escape, vast yet enclosed.
+	
+	The scale of the plains defies ordinary perception. Standing at its center, one would see no horizon broken by mountains, no landmarks rising above the land. Only near the outer reaches do the ridges slowly emerge from the flatness, looming larger the closer one approaches.
+	
+	Though largely flat, the plains are not entirely uniform. Low hill formations and minor ridges cross the land in places. Some regions darken in color, shifting toward brown or red while remaining composed of sand and rock. Sparse vegetation exists—bushes, hardy grasses, and on rare occasions, isolated trees—but there are no forests. From space, no vegetation is visible at all.
+	
+	Fauna does exist on Selkur, though limited by the planet’s thin atmosphere and reduced oxygen levels. Most native life consists of insects and small mammals. There is no recorded underwater life, and little evidence that such ecosystems ever flourished.
+	
+	The planet’s value has never been its wildlife. What drew interest to Selkur lies beneath its surface.
+	
+	Rich in minerals and metals, Selkur has been mined for centuries, with operations concentrated in and around the Great Valley. One site in particular has grown so vast, and scarred the land so completely, that it is visible even from orbit: \textbf{Grand Project \#ONE}.
+	
+	The project’s most prominent structures lie toward the north-western reaches of the plains, where its industrial footprint approaches the valley’s outer boundary. However, Grand Project \#ONE did not originate at the edge. Its core—the Dome—was established further inward, and over time its extraction fields expanded outward, eventually reaching the plains’ margins and pushing deeper into the surrounding terrain.
+	
+	From higher orbit, this progression is visible as a stark contrast between untouched rock and the darkened, everted land shaped by centuries of mining. By night, clusters of artificial lights spread across these altered regions, marking extraction zones and industrial facilities, while the plains beyond remain largely unbroken.
+	
+	Although \textbf{Grand Project \#ONE} is immense by human standards, its scale diminishes when set against the breadth of the plains. From orbit, it registers only as a darkened patch—a minor irregularity against the vastness of the surrounding terrain, comparable to a small mark on an otherwise unbroken surface. It is unmistakable, yet it does not disrupt the overall form of the plains, which remain visually dominant despite centuries of extraction.
+	
+	At the southern end of the plains, where mountain ridges interlock like broken gears, lies a labyrinth of narrow sub-valleys. From space, a single bright glow marks this region. From a lower orbit, that glow resolves into a triangle of light—the combined presence of Selkur City, the Citadel, \textbf{Grand Project \#FOUR}, and \textbf{Grand Project \#SIX}.
+	
+	Together, these sites form the primary hubs of human life on Selkur. Between them stretches the Great Valley, and across it flows everything that matters: resources, labor, authority, and power.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/great_valley}
+		\caption{Great Valley: northern end with "Grand Project \#ONE" visible}
+	\end{figure}
+	\subsubsection{Selkur City}
+	Selkur City is the primary population center on the planet Selkur, built at the edge of the great valley and dominated by the Citadel. From there, authority radiates outward—over the city, the fields, and ultimately toward the Dome at the heart of Grand Project \#ONE.
+	\\
+	\\
+	Home to roughly 750,000 inhabitants, the city is dominated by a colossal citadel rising high above the skyline. This towering structure serves as the headquarters of the Mining Corporation that owns and governs the planet. Most interplanetary traffic flows through the citadel itself, where massive hangars embedded in its upper levels host frequent spacecraft landings and departures, visible even from the outer districts.
+	\\
+	\\
+	Beyond the citadel, the city is dense but modest in scale. The majority of buildings are small apartment blocks, industrial facilities, and commercial structures built for function rather than beauty. Scattered throughout the city are a handful of independent spacecraft hangars and only a few space hubs, dwarfed by the citadel’s infrastructure.
+	\\
+	\\
+	The city sits right at the edge of the valley, allowing the desert plains to fan out wide and unobstructed beyond its borders. Suburbs sprawl outward into the open sands, thinning and fragmenting as they stretch farther from the city center, dissolving into isolated clusters in multiple directions.
+	\\
+	\\
+	Vegetation around the city is scarce. Small bushes and hardy desert grasses dot the landscape, with the occasional tree appearing like a rare anomaly. Trees are among the rarest forms of life on the planet, protected and highly valued.
+	\\
+	\\
+	In the far distance, dark columns of black smoke rise into the sky—permanent scars left by mining operations and heavy industry. They loom on the horizon as a constant reminder of the planet’s true purpose.\\
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/selkur_city}
+		\caption{Selkur City: by day}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/selkur_city_night}
+		\caption{Selkur City: at night}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/selkur_city_main_street}
+		\caption{Selkur City: main street with citadel in the background}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/selkur_city_small_space_hangar}
+		\caption{Selkur City: small space hanger}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/selkur_space_day}
+		\caption{Selkur City: seen from space}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/selkur_space_night}
+		\caption{Selkur City: seen from space by night, also visible "grand proejct \#FOUR" and "grand project \#SIX"}
+	\end{figure}
+	\subsubsection{Citadel}
+	\begin{quote}
+		\vrule width 2pt\color{gray}\hspace{0.8em}\color{black}
+		\begin{minipage}{0.9\linewidth}
+			\itshape
+			“Even Selkur City and the Citadel are only solutions that haven’t been mined yet.”
+			
+			\hfill — Mining Corporation Officer
+		\end{minipage}
+	\end{quote}
+	The citadel dominates the city like a man-made mountain, rising from the desert floor in a dense cluster of metallic spires and layered platforms. Its silhouette is jagged and vertical, as if the structure was grown rather than built—countless towers, ribs, and buttresses fused together into a single colossal mass. From a distance, it appears almost geological, an artificial extension of the surrounding mountains, though closer inspection reveals its industrial precision.
+	\\
+	\\
+	At its base, the citadel is broad and heavily fortified, merging seamlessly with the densest districts of the city. Thick structural pylons and armored walls anchor it into the bedrock, while service tunnels, cargo routes, and transit corridors disappear beneath the surrounding streets. The lower levels are dark, noisy, and perpetually active, filled with freight elevators, processing facilities, security checkpoints, and the constant movement of workers and machinery.
+	\\
+	\\
+	As the structure rises, it narrows and becomes increasingly complex. Massive horizontal platforms protrude from its sides at irregular intervals—these are the primary spacecraft hangars. Each platform is large enough to accommodate heavy interplanetary vessels, with open bays, magnetic docking arms, and glowing guidance arrays visible even from the outskirts of the city. Ships arrive and depart around the clock, their engines briefly illuminating the citadel’s metal skin with flashes of blue and white light.
+	\\
+	\\
+	The mid and upper sections house the true heart of power. Here, the architecture becomes cleaner and more controlled, with fewer exposed industrial elements and more enclosed, reinforced volumes. These levels contain command centers, corporate offices, data cores, and executive residences belonging to the Mining Corporation’s leadership. Windows are rare; instead, narrow light slits and sensor arrays line the outer walls, giving the impression that the citadel watches the city rather than looks out from it.
+	\\
+	\\
+	Near the summit, the spires grow thinner and sharper, crowned with communication towers, navigation beacons, and orbital traffic control systems. From these heights, the entire city and the open desert plains beyond are visible—suburbs fading into sand, roads dissolving into nothing, and, on the distant horizon, the dark smoke columns of active mining sites.
+	\\
+	\\
+	By day, the citadel reflects the harsh desert light in muted browns, blacks, and burnished metal tones, blending eerily well with the surrounding terrain. By night, it becomes a vertical constellation of lights—hangar beacons, landing signals, and internal illumination tracing its immense scale.
+	\\
+	\\
+	More than a building, the citadel is a symbol: of ownership, control, and permanence. It is the physical manifestation of the Mining Corporation’s rule over the planet, looming over the city as both protector and oppressor—inescapable, omnipresent, and utterly dominant.\\
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/citadelle_night}
+		\caption{Citadelle at Night}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/citadelle_groundlevel}
+		\caption{Citadelle Entrance}
+	\end{figure}
+	
+	\subsubsection{Grand Project \#ONE}
+	\begin{quote}
+		\vrule width 2pt\color{gray}\hspace{0.8em}\color{black}
+		\begin{minipage}{0.9\linewidth}
+			\itshape
+			“Some ideas, once scaled, can only be managed — never undone.”
+			
+			\hfill — Grand Project \#Two Scientist
+		\end{minipage}
+	\end{quote}
+	When you crest the ridge, the ground falls away into an industrial scar so vast it overwhelms your sense of distance. Below you lies a field of excavation pits stretching toward the horizon, arranged in rough grids that have warped and fractured over time. No two pits are quite alike. Some are shallow and newly cut; others plunge deep into the crust, carved into stepped layers that descend in wide terraces toward pools of dark, stagnant water far below.
+	\\
+	\\
+	The pits are rectangular and brutally geometric at first glance, but closer inspection reveals how unevenly they have grown. Edges bulge or collapse, terraces widen where extraction proved richer, and access roads snake between levels in improvised paths shaped by decades of use. The entire landscape feels less designed than accumulated—a result of constant expansion rather than a single plan.
+	\\
+	\\
+	Heavy machinery clings to the pits at every depth. Excavators and haul vehicles crawl along the terraces like insects, their scale only apparent when compared to the sheer drop beside them. Above several pits, immense crane structures span the voids—skeletal frameworks of steel and cable that lower equipment, containers, and personnel into the depths below. Conveyor arms stretch from pit to pit, feeding material toward processing nodes scattered across the site.
+	\\
+	\\
+	Between the excavations, clusters of infrastructure have grown wherever space allowed: prefabricated control buildings, maintenance yards, fuel depots, and worker barracks packed tightly along the roads. These facilities appear almost parasitic, filling the gaps between pits and slowly knitting the entire field into a single, continuous operation.
+	\\
+	\\
+	The air is thick with dust and smoke. Engines roar constantly, metal grinds against stone, and warning sirens echo faintly across the open expanse. In the far distance, rising beyond the sea of pits, a massive accumulation of towers, stacks, and industrial blocks dominates the horizon. This is Grand Project \#ONE—the oldest and largest facility on the planet. Built before the city, before the citadel, it looms like a dark monument, belching smoke into the low, overcast sky.
+	\\
+	\\
+	From here, the scale becomes unmistakable. The people near you—workers standing at the ridge—are barely more than silhouettes against the vastness below. Everything else exists to serve the excavation. The land has not merely been mined; it has been reorganized, reshaped into a permanent engine of extraction, spreading outward without end.
+	\\
+	\\
+	Near the center of the fields rises an island of industrial facilities. Bristling with smokestacks, it almost resembles a crown of heavy industry set into the land itself. The workers here simply call it the Dome—the heart of Grand Project \#ONE.
+	\\
+	\\
+	Beneath it lie the foundations of the entire endeavor. Layer by layer, structures were built upward as layer by layer the crust was cut away below. Over centuries, this process transformed the site into a vast cupola of smoke and metal, growing not by design but by accumulation, shaped as much by excavation as by construction.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/grand_project_one}
+		\caption{Grand Project \#ONE: The Fields}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/grand_project_one_fields_2}
+		\caption{Grand Project \#ONE: The Fields view from a smokestack}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/grand_project_one_fields_1}
+		\caption{Grand Project \#ONE: The Dome}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/grand_project_one_space}
+		\caption{Grand Project \#ONE: "Some ideas, once scaled, can only be managed — never undone."}
+	\end{figure}
+	\paragraph{The Dome}
+	At the heart of Grand Project \#ONE rises the Dome, an immense accumulation of metal-processing facilities layered one atop another. Foundries, refineries, and fabrication halls form its skeleton; heat, noise, and smoke its constant breath. Yet the Dome is not merely an industrial core. It is also home. The majority of the Project’s population lives within its shadowed interior, pressed between machines and molten metal.
+	\\
+	\\
+	Over centuries, the Dome has given rise to a society of its own—rigid, insular, and unforgiving. It is a deeply patriarchal order, forged as much by necessity as by cruelty. While men dominate the Fields beyond the Dome, only a small number of women are permitted to work there, and only those hardened enough to survive it. The Fields are brutal and lawless, and for women especially, they are dangerous in ways no official regulation ever fully addressed.
+	\\
+	\\
+	As a result, most women remain within the Dome. There they teach, organize, and raise the young, sustaining the Project’s future generation by generation. Children grow up under the constant thunder of industry, learning early that survival is obedience, and obedience is survival. What began as a pragmatic division of labor centuries ago has long since solidified into doctrine.
+	\\
+	\\
+	This system is guarded fiercely by the bloodline of the first patriarch, Damos, whose legacy still defines authority within Grand Project \#ONE. The current patriarch, Grando III, rules without empathy or restraint. Cruelty comes easily to him, conscience not at all. His loyalty lies not with the people of the Dome, but with profit—his own and that of the Mining Corporation above all else.
+	\\
+	\\
+	Yet even Grando III is not truly sovereign. He is merely a servant, bound to a master far more distant and far more ruthless than himself. In the end, the Dome does not exist for its people. It exists to feed an engine that neither knows nor cares who is crushed beneath it.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/the_dome_view}
+		\caption{The Dome: The Fields view from The Dome}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/the_dome_life}
+		\caption{The Dome: Life inside}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/the_dome_great_hall}
+		\caption{The Dome: The Great Halls}
+	\end{figure}
+	\subsubsection{Grand Project \#TWO}
+	Originally, Project Two was intended to be nothing more than another mining site. That was what the original Mining Corporation plans stated. But the yields of Project One were so immense, and its growth so rapid, that problems soon arose which had nothing to do with excavating more minerals or ore.
+	
+	Project One did not only cover a vast area—it produced an equally vast amount of waste. Far sooner than expected, this became a serious problem. Some of it was slag, which could be dumped back into the open pits from which it had been sourced. But much of it was far more dangerous: highly toxic industrial byproducts, chemical residues, radioactive materials.
+	
+	In the early phase of mining operations on Selkur, everything happened at Project One. The refinement of common metals—steel, aluminum, titanium—took place there, as did the processing of toxic substances and radioactive materials. None of this waste could simply be thrown back into the ground. It had to be disposed of properly—at least according to what the Corporation considered “proper” on a mostly lifeless planet.
+	
+	But material waste was not the only byproduct of Project One.
+	
+	There was another kind, more sinister and harder to manage: dead human bodies.
+	
+	In the beginning, working at Project One was effectively a death sentence. Conditions were far more lethal than they are today. Toxic exposure, radiation, mining accidents, black smoke choking the air. The people sent there were mostly criminals from across the sector. Food and medical supplies were minimal. Corporate supervisors existed, but they stayed only for days at a time and never slept within the project itself.
+	
+	The death rates were high, and the internal structures of Project One were insufficient for the inhabitants to manage the situation themselves.
+	
+	The Corporation needed a solution. Not just for waste, but for all the byproducts of Project One’s success.
+	
+	It did not take long to realize that establishing another mining site while already struggling with the consequences of the first was impossible—especially when Project One was so profitable despite its side effects.
+	
+	Project Two was built to address these problems.
+	
+	The goal was not merely to dump waste somewhere else, but to neutralize danger at a safe distance. Priority one was to remove hazardous materials from Project One. Priority two was to store or confine them safely. Priority three was to neutralize these threats—and, if possible, extract some further use from them. Priority four, if everything worked out, was to eventually reuse the site as a hub for future mining operations. Infrastructure on a deserted planet was expensive, and if the Corporation mastered one thing, it was cruel, reckless economics.
+	
+	The site chosen for Project Two was itself rich in underground resources—resources meant to be harvested later.
+	
+	Geographically, Project One lies in the north-west of the valley, while the Citadel sits in the south-east. Project Two is located at the eastern end of the valley, not directly at the mountain roots but at the edge of the foothills. These foothills stretch into the plains like the tip of a spear that failed to pierce them completely. On the northern side of this formation lies Project Two.
+	
+	From above, Project Two appears as a massive, shiny, almost chrome-like cuboid carved into the foothills. On one side of it stand clusters of smaller buildings: storage halls, living quarters, pubs, bars—almost a small village. Project Two required labor, but nowhere near the workforce demanded by mining. Only a few thousand people lived there.
+	
+	On the opposite side of the cuboid rise vast industrial structures: clean pipes, centrifuges, towers, waste-processing facilities. The cuboid itself originally functioned as a massive storage complex. Over the centuries, however, remarkable advances in waste processing were made by corporate engineers and scientists. Storage was still needed, but nowhere near the scale required in the beginning.
+	
+	If one looks beyond the buildings into the plains, faint light spots can be seen scattered across the rocky desert—countless small gray dots. Up close, these reveal themselves as grave markers. The plains form a gigantic cemetery.
+	
+	In the early days of Project Two, the dead from Project One were simply buried there. Holes were stamped into the ground, bodies thrown in, and the earth sealed again. Today, far more sophisticated methods exist to deal with human remains.
+	
+	Project Two is not under direct corporate control like Project Six, nor is it as free as Project One or Project Four. It functions more like an affiliated company. A Chief Officer is installed by the Mining Corporation, and almost everyone working there holds a corporate contract. The reason is simple: when waste disposal reaches such dimensions, one principle overrides all others—efficiency. Brutal, reckless efficiency.
+	
+	Over the centuries, waste management on Selkur was nearly perfected. With danger reduced and systems stabilized, resources became available for other scientific projects. Yet another long-standing problem remained.
+	
+	Selkur is barely habitable.
+	
+	Oxygen levels are low—almost too low to sustain human life—and the black smoke from mining operations made conditions even worse. Wildlife and vegetation are nearly nonexistent. Water is rare and could never support mining operations of this scale. Since the beginning, the production of civilian goods on Selkur had always been minimal. Food, beverages, technology, and commodities were imported almost entirely by the Mining Corporation.
+	
+	This dependency was leverage.
+	
+	Environmental survival issues such as oxygen were eventually addressed through Grand Project X. But the local production of goods remained unresolved. Importing everything was expensive, and so the Corporation always searched for ways to increase production on-planet—naturally, under its own control.
+	
+	In recent decades, the scientific focus of Project Two shifted from waste control to production.
+	
+	Water recycling was expanded. Oxygen byproducts from waste processing were captured. Experimental closed systems were introduced—crude, efficient, and joyless. Nothing produced was meant to be pleasant. It only needed to keep people alive and working.
+	
+	But this was not the only change.
+	
+	In recent years, minor mining operations began near Project Two. Test drillings. Probe extractions. Small sites that were officially temporary.
+	
+	With them came a familiar visual feature—one that had been absent for centuries.
+	
+	Black smoke.
+	
+	This time, it did not rise from waste disposal, but from mining itself. From the very activity Project Two had been created to deal with.
+	
+	The irony was not lost on those who worked there. The place built to manage mining’s consequences had itself become a mining site. Project Two was no longer merely a solution to Project One’s excesses.
+	
+	It had become proof that on Selkur, \textbf{every solution eventually turns into another extraction site.}
+	
+	Black smoke rose again—not as a failure, but as a promise fulfilled.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_2/project_2_front}
+		\caption{Gran Project \#TWO: front view with the graves}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_2/project_2_night}
+		\caption{Gran Project \#TWO: front view with the graves by night}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_2/project_2_roads}
+		\caption{Gran Project \#TWO: Roads To Project \#TWO}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_2/project_2_storage}
+		\caption{Gran Project \#TWO: Inside Storage Cuboid}
+	\end{figure}
+	\subsubsection{Grand Project \#THREE}
+	\begin{leftbar}
+		
+	\end{leftbar}
+	\begin{quote}
+		\vrule width 2pt\color{gray}\hspace{0.8em}\color{black}
+		\begin{minipage}{0.9\linewidth}
+			\itshape
+			“Certain processes require isolation, precision, and predictability — not scale.”
+			
+			\hfill — Mining Corporation Planing-Officer
+		\end{minipage}
+	\end{quote}
+	
+	After Project Two was established, the corporation finally found a solution for the storage and further processing of waste products. What it did not solve was the safe extraction of radioactive materials and safe chemical processing. These procedures continued to take place within Project One—largely uncontrolled.
+	
+	Ironically, stability inside Project One did not emerge through corporate planning, but through the formation of a crude internal hierarchy. A brutal equilibrium developed. Within only a few decades after the project’s establishment, the Patriarchy formed—the same structure that persists to this day. It was founded by the First Patriarch, Damos.
+	
+	Damos succeeded where the corporation had failed. He united the barbarians of Project One into something resembling order. Not peace, but structure. This made it possible for the corporation to impose rules within Project One, as Damos controlled the population.
+	
+	The agreement was simple: obedience in exchange for water, food, commodities, and mining materials.
+	
+	Prior to Damos, exchanges were chaotic. Cargo points existed where ores, refined metals, cast components, and occasionally forged parts were traded for civilian goods. No standards existed. Sometimes the corporation received raw ore; sometimes large quantities of semi-finished components. Much of this material had to be reprocessed elsewhere, as it was unusable in its delivered state.
+	
+	Toxic and radioactive products were transported directly to Project Two.
+	
+	The gatherings themselves were volatile. Corporate aircraft announced gathering locations and schedules via loudspeakers. When a gathering occurred, the corporation arrived with hundreds of cargo transports filled with civilian goods, accompanied by an equal number of armored vehicles. Mutiny was always considered a viable risk.
+	
+	No internal structure governed these exchanges. Independent traders promoted their goods in exchange for whatever the corporation offered. Some gatherings lasted several days, until cargo carriers were filled with whatever Project One’s population provided—occasionally including the remains of their own dead.
+	
+	The corporation attempted to operate its own facilities within Project One, particularly for processes generating hazardous by-products. Most did not survive long.
+	
+	\begin{quote}
+		\vrule width 2pt\color{gray}\hspace{0.8em}\color{black}
+		\begin{minipage}{0.9\linewidth}
+			\itshape
+			“Project One proved that some dangers cannot be managed inside chaos.”
+			
+			\hfill — Mining Corporation Planing-Officer
+		\end{minipage}
+	\end{quote}
+	
+	With Damos in place, the corporation gradually regained influence over critical procedures. Formal regulations were imposed:
+	
+	\begin{itemize}
+		\item Radioactive mining pits must be reported immediately
+		\item Mining of radioactive materials is strictly forbidden
+		\item Chemical production is strictly forbidden
+		\item Waste products must be accounted for and transferred
+		\item Human remains must be accounted for and transferred
+		\item Social order must be maintained
+		\item Corporate property, including facilities, personnel, and machinery, must be respected
+	\end{itemize}
+	
+	Compliance ensured survival. Violations resulted in supply termination without exception.
+	
+	Under Damos’ authority, the corporation reasserted control over production. Output specifications were defined centrally: ore types, alloy compositions, quantities, and required components. Production halls were constructed for standardized metal goods, and process officers were deployed to conduct on-site quality inspections.
+	
+	Project One became manageable again. The damage, however, remained. Tens of thousands were dead. Mining pits were contaminated. At the time, these losses were considered severe. In retrospect, they would later be classified as marginal.
+	
+	With Project One stabilized, the corporation initiated a renewed effort toward toxic extraction and processing—this time without repeating earlier failures.
+	
+	Geological surveys identified promising formations within a broad valley northeast of Projects One and Two. Despite the open terrain, transit between sites required days or, in some cases, weeks.
+	
+	There, Project Three was established.
+	
+	Project Three was modeled after Project Two. It functioned as an affiliate, staffed by workers under corporate contracts. However, a critical distinction was overlooked.
+	
+	Affiliates behave like companies. Companies seek efficiency, growth, and profit.
+	
+	Unlike Project One, Project Three did not operate under survival pressure. In Project Two, this was mitigated by narrowly defined, specialized tasks. Project Three, however, operated within the corporation’s primary economic domain: mining.
+	
+	Over time, deviations emerged. Independent negotiations with corporate peers were initiated without authorization. Embedded agents were placed within corporate structures. These activities were conducted covertly.
+	
+	During a routine consolidation cycle, a set of production parameters originating from Project Three propagated into corporate planning models.
+	
+	The data was complete, internally consistent, and compliant with all technical requirements. It was therefore approved automatically and implemented across multiple auxiliary facilities.
+	
+	The deviation was logged weeks later, when no valid authorization chain could be reconstructed. By that point, projected output targets had already been met.
+	
+	Subsequent corrective measures—leadership replacements, staff rotations, and administrative restructuring—failed to reverse the underlying condition. A distinct internal identity had formed. Members referred to the project as the ``Mini-Corp.''
+	
+	Project Three persisted as a systemic liability.
+	
+	Direct intervention was deemed unviable. Local expertise could not be replaced without significant efficiency loss. The corporation itself operated on a macroscopic level, defining constraints while delegating execution.
+	
+	Internal assessments noted a persistent contradiction: suppression reduced output, while autonomy increased divergence.
+	
+	The resolution of this contradiction would later inform the design of Project Four.
+	
+	Project Three manifests as a massive cast structure—a cuboid significantly larger than that of Project Two. Secondary cuboids extend from the primary mass, with tertiary structures branching further.
+	
+	The design rationale is containment.
+	
+	Extraction sites, processing lanes, storage centers, living quarters, and operational command are integrated within a single enclosed structure. Vertical expansion is limited; horizontal spread is extensive.
+	
+	This configuration enables strict segregation of by-products. Unlike Project One’s mixed and contaminated waste streams, Project Three produces labeled, sorted, and fully accounted residues.
+	
+	The legacy pits of Project One were sealed, mapped, and reclassified. Their contents were no longer recorded as waste, but as legacy material.
+	
+	It was this degree of procedural cleanliness that ultimately allowed Project Two to resolve the waste problem.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/project_3}
+		\caption{Grand Project \#4: Building}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/project_3_night}
+		\caption{Grand Project \#4: Building by night}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/project_3_entrance}
+		\caption{Grand Project \#4: Building entrance by night}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/project_3_extraction_fields}
+		\caption{Grand Project \#4: Extraction fields}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/project_3_extraction_fields}
+		\caption{Grand Project \#4: Extraction fields}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/project_3_halls}
+		\caption{Grand Project \#4: production line}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/project_3_container}
+		\caption{Grand Project \#4: faulty container}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/gather_point_anouncements}
+		\caption{Grand One \#4: Anouncements of Gahterings-Points}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_3/active_gathering_points}
+		\caption{Grand Project \#4: active Gahtering points}
+	\end{figure}
+	
+	\subsubsection{Grand Project \#FOUR - Ganos}
+	
+	\begin{quote}
+		\vrule width 2pt\color{gray}\hspace{0.8em}\color{black}
+		\begin{minipage}{0.9\linewidth}
+			\itshape
+			“The Corporation finally learned how to engineer society.”
+			
+			\hfill — Mining Corporation Planing-Officer
+		\end{minipage}
+	\end{quote}
+	
+	Together with Selkur City and Grand Project \#SIX, Project Four forms a wide industrial triangle at the southern end of the Great Valley. From orbit at night, the three points are unmistakable: two lights burn close together—the Citadel and Project Six—while a third, more distant glow stretches the triangle westward. Despite the distances involved, the sheer scale of the valley places all three in the same functional proximity, bound by the same geography and logistics.
+	\\
+	\\
+	Where the Great Valley fractures at its southern end, mountain ridges interlock like broken gears, creating a labyrinth of narrow sub-valleys. Project Four lies hidden within one of these folds, completely enclosed by rock. It is isolated by design. The only access is by air—or through a single colossal tunnel bored straight through multiple mountain ridges, valleys, and fault lines. The tunnel is so vast and so long that traversing it on foot would take days. It emerges near Selkur City, forming Project Four’s only permanent land connection to the Citadel.
+	\\
+	\\
+	It took the Selkur Mining Corporation nearly a century to bring the planet under control and establish a workable balance. At least, this was true for Grand Projects \#ONE, \#TWO, and \#THREE. “Management,” however, had never meant stability—only the continuous prevention of collapse. Each project required constant supervision to keep chaos contained, Project Three most of all.
+	
+	To enforce this balance, Selkur City and the Citadel were established as the planet’s operational, logistical, and administrative core. The Corporation intended to control Selkur not only through production, but through access. Everything that entered or left the planet passed through the Citadel. It was the only space hub on Selkur, and no cargo shipment moved without corporate oversight.
+	
+	Around this time, corporate geologists identified an exceptionally rich underground concentration of minerals directly beneath the region surrounding the Citadel. The deposits were so vast that the Corporation was forced to consider a new grand project—one unlike the others. This time, indulgence was not an option. The failures and excesses of Project One and the structural deviations of Project Three had been expensive lessons.
+	
+	Planning for Project Four took almost a century. By the time excavation began, Project Five had already existed for nearly fifty years. Nothing was left to chance. The focus was no longer on how to extract minerals from the depths of Selkur, but on how to control the people who would do the extracting—and how to ensure obedience without constant intervention.
+	
+	The solution developed by corporate scientists was as elegant as it was unsettling. They recognized that the core idea behind Project One had not been flawed—only its execution. People respond to necessity. They respond even more predictably when given the illusion of choice.
+	
+	As with Project One, the Corporation provided only an interface: survival in exchange for goods. The difference lay in who was placed behind it. Project Four was not populated with criminals alone. Project Two had demonstrated the stabilizing effect of education; Project Three had revealed the dangers of autonomous efficiency. Project Four would combine the freedom of Project One, the discipline of structured knowledge, and the lessons learned from corporate overreach.
+	
+	Finding the right population proved difficult. After extensive searches across the sector, the solution revealed itself: if Project Four was to be a synthesis of earlier projects, then its people should come from them as well.
+	
+	Every project harbored individuals deemed undesirable by the Corporation—noncompliant, problematic, resistant. These individuals became the foundation of Project Four. Roughly five thousand settlers were selected, primarily from Projects Two and Three, with only a small number drawn from Project One. For some, the transfer felt like a second chance. For others, it was little more than a life-sized prison, buried deep underground with no possibility of escape.
+	
+	In its early years, Project Four received substantial corporate investment. Advanced technology, supplies, and infrastructure were provided generously. Underground mining demanded it—but so did corporate expectation. Beneath Project Four lay not merely common metals, but an accumulation of rare elements essential to advanced technologies across the sector. The promised returns were immense.
+	
+	Once the settlement and mining shafts were fully established, the Corporation withdrew from direct involvement. No attempt was made to shape the social order. From that point on, only the interface remained: supplies in exchange for goods. How this exchange was organized was left to the people of Project Four themselves.
+	
+	With the chosen mix of settlers, stability emerged quickly. Governance structures formed. Labor organized. Over time, Project Four developed into a semi-liberal, semi-democratic society—efficient enough to satisfy the Corporation, stable enough to endure, and autonomous enough to believe it had earned its freedom.
+	\\
+	\\
+	The people of Project Four call their settlement Ganos.
+	\\
+	\\
+	Ganos is governed not by a single patriarch, nor directly by the Corporation, but through a semi-democratic technocratic system. Its leader is elected—not by popular vote, but by a council known simply as the Ganos. The members of this council are not elected, nor inherited. They are chosen through a rigorous, opaque selection process intended to identify individuals who act neither for personal gain nor ambition, but for the continuity of the Project and the welfare of its people.
+	\\
+	\\
+	Compared to other projects, Ganos is often labeled “liberal”—though on Selkur, such a word carries a different meaning. In Project Four, women are permitted to work in the mines, to rise into leadership roles, and to sit among the Ganos itself. Legal rights exist, are codified, and are enforced. Equality, however, is incomplete. Women still face prejudice, scrutiny, and higher expectations. The majority of workers and council members remain male—but women in the depths are neither rare nor symbolic.
+	\\
+	\\
+	Despite its internal freedoms, Project Four is not independent.
+	\\
+	\\
+	Like every operation on Selkur, it ultimately answers to the Mining Corporation. Its autonomy survives only as long as its output remains valuable. To protect their people, the leaders of Ganos are willing to go further than they publicly admit. Contracts are negotiated. Concessions are made. Boundaries are crossed quietly, if necessary.
+	\\
+	\\
+	What gives Project Four leverage is not raw output, but depth.
+	\\
+	\\
+	Thanks to its education system and long-term planning, Project Four specializes in deep mining. Its shafts descend hundreds of meters into Selkur’s crust, extracting rare and unstable minerals inaccessible to other projects. This expertise grants Ganos a powerful negotiating position. Advanced technology flows inward—not because Project Four invents it, but because its leadership understands economics, logistics, and corporate language well enough to demand it.
+	\\
+	\\
+	From above, Project Four resembles a modest desert city—smaller than Selkur City, lacking a Citadel, but organized and dense. At its center stands a large civic-industrial complex: the seat of the Ganos, the residence of the leader, and the heart of education, medicine, trade, and negotiation. Markets surround it. Schools and medical bays operate day and night.
+	\\
+	\\
+	At the city’s edge, directly against the mountains, massive open gates glow with cold blue light. These are the mine entrances. Beyond them, the shafts plunge deep into the planet, far below the reach of sunlight.
+	\\
+	\\
+	And like every place on Selkur, Project Four is marked by smoke.
+	\\
+	\\
+	Chimneys and smokestacks rise above the settlement, constant reminders that no matter how carefully Ganos negotiates, no matter how civilized its structures appear, it remains under corporate control. On Selkur, autonomy is tolerated—but only while it remains profitable.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_4/project_4_triangle}
+		\caption{Southern Valley: Selkrut City and The Citadel, Grand Project \#FOUR, Grand Project \#SIX}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_4/project_4_ganos}
+		\caption{Grand Project \#FOUR: Two Atmo-Carriers S1-C-S approaching Ganos}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_4/project_4_tunnel}
+		\caption{Grand Project \#FOUR: Large Tunnel}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_4/project_4_minig_shafts}
+		\caption{Grand Project \#FOUR: Minig Shafts}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_4/project_4_medical_bay}
+		\caption{Grand Project \#FOUR: Ganos Medical Bay}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/project_4/project_4_the_ganos_council}
+		\caption{Grand Project \#FOUR: The Ganos Council}
+	\end{figure}
+	\subsubsection{Grand Project \#FIVE (abandoned)}
+	\subsubsection{Grand Project \#SIX}
+	Grand Project \#SIX is the newest of Selkur’s mining operations—and the most unsettling. Unlike the older projects scattered across the desert, Six lies dangerously close to Selkur City, pressed right up against the mountain ridge that encloses the city’s valley. The moment the rock walls end, the project begins. From the upper levels of the Citadel, its smoke is impossible to miss.
+	\\
+	\\
+	The dark clouds that stain the sky above Selkur City originate primarily from Projects Four and Six, but it is Six that dominates the skyline. Its emissions rise closest, thickest, and most persistently, drifting directly over the city’s outskirts only a few kilometers from the Citadel itself. For many residents, the smoke has become a permanent feature of the horizon—an industrial dawn that never fully clears.
+	\\
+	\\
+	While minerals are still excavated there, extraction is no longer the project’s primary purpose. Grand Project \#SIX functions as a testing ground: a proving field for experimental mining techniques, autonomous logistics systems, and large-scale industrial coordination technologies. New machines are deployed there first. New transport doctrines are trialed there. Failures are expected—and quietly buried.
+	\\
+	\\
+	Unlike the other projects, Six does not answer to local patriarchs or semi-autonomous industrial authorities. It lies under the direct control of the Citadel, and therefore under the direct authority of the Mining Corporation itself. Decisions made there bypass the Dome, bypass tradition, and bypass accountability.
+	\\
+	\\
+	In the countless bars and pubs of Selkur City, this proximity has bred rumor. Workers, pilots, and logistics crews speak in lowered voices of sealed zones within Project Six—areas where no civilian records exist and where experimental operations continue long after official shifts end. Some claim the Corporation is testing more than machinery. Others insist that what is being refined there is not meant for Selkur alone.
+	\\
+	\\
+	No proof has ever surfaced.
+	But the smoke keeps rising.
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/grand_project_six}
+		\caption{Grand Project \#Six}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/grand_project_six_testing_area}
+		\caption{Grand Project \#Six: Testing Area}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=\linewidth]{img/grand_project_six_assembly_hall}
+		\caption{Grand Project \#Six: Assembly Hall}
+	\end{figure}
+	
+	\subsubsection{Grand Project X}
+	\section{Story}
+    \subsection{Synopsis}
+\end{document}

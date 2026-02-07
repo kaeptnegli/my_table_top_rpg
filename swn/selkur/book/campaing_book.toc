@@ -1,0 +1,19 @@
+\contentsline {section}{\numberline {1}World}{2}{}%
+\contentsline {subsection}{\numberline {1.1}Selkur Minig Corp.}{2}{}%
+\contentsline {subsubsection}{\numberline {1.1.1}Sulkur Mining Corp - Technology}{3}{}%
+\contentsline {paragraph}{Atmo-Carriers}{3}{}%
+\contentsline {paragraph}{Advanced Minig-Robot}{5}{}%
+\contentsline {subsection}{\numberline {1.2}Selkur - Planet}{7}{}%
+\contentsline {subsubsection}{\numberline {1.2.1}The Great Valley / Selkur Central Plains / Version2}{7}{}%
+\contentsline {subsubsection}{\numberline {1.2.2}Selkur City}{9}{}%
+\contentsline {subsubsection}{\numberline {1.2.3}Citadel}{12}{}%
+\contentsline {subsubsection}{\numberline {1.2.4}Grand Project \#ONE}{14}{}%
+\contentsline {paragraph}{The Dome}{17}{}%
+\contentsline {subsubsection}{\numberline {1.2.5}Grand Project \#TWO}{19}{}%
+\contentsline {subsubsection}{\numberline {1.2.6}Grand Project \#THREE}{23}{}%
+\contentsline {subsubsection}{\numberline {1.2.7}Grand Project \#FOUR - Ganos}{30}{}%
+\contentsline {subsubsection}{\numberline {1.2.8}Grand Project \#FIVE (abandoned)}{35}{}%
+\contentsline {subsubsection}{\numberline {1.2.9}Grand Project \#SIX}{35}{}%
+\contentsline {subsubsection}{\numberline {1.2.10}Grand Project X}{37}{}%
+\contentsline {section}{\numberline {2}Story}{37}{}%
+\contentsline {subsection}{\numberline {2.1}Synopsis}{37}{}%
